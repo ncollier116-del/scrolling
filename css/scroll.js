@@ -1,4 +1,6 @@
 const text = document.querySelector(".animated-text");
+const dropImages = document.querySelectorAll(".drop-image");
+const plantImages = document.querySelectorAll(".paper");
 
 // chaos text title 
 
@@ -35,4 +37,30 @@ if (text) {
   }, { threshold: 0.1 });
 
   observer.observe(text);
+}
+
+if (dropImages.length) {
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  dropImages.forEach((image) => observer.observe(image));
+}
+
+if (plantImages.length) {
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  plantImages.forEach((image) => observer.observe(image));
 }

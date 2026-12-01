@@ -16,28 +16,38 @@ body{
 
 /* titles and text creative styling */
 
+#titleblock {
+  text-align: center;
+  font-size: 4dvh;
+  font-weight: bold;
+  max-width: 10vh;
+ 
+}
 #titleline {
   text-align: center;
   font-size: 4dvh;
   font-weight: bold;
-  color: #a1134f;
+  color: #244b5a;
   padding: 20%;
   margin: 8vh;
   white-space: nowrap;
+  mix-blend-mode:exclusion;
   
 }
 
 #sub-headding {
   text-align: center;
   padding-bottom: 20%;
-  color: #a4c23c;
+  color: #46a893 ;
   font-size: 8dvh;
+  mix-blend-mode: difference;
   
 
 }
 
 #titleBackground {
-  height: 65vh;
+  height: 30vh;
+  
 
 }
 
@@ -59,7 +69,7 @@ body{
 
 /* section styling */
 #section1 {
-    height: 200px;
+    height: 100px;
     background-image: url("../images/back.PNG"), linear-gradient(to bottom right, #FEFEDA 45%, #a1134f 67%, #341995 94%);
     background-blend-mode: multiply;
     background-color: #FEFEDA; /* For browsers that do not support gradients */
@@ -71,7 +81,32 @@ body{
     justify-content: center;
     align-items: center;
 }
+/* this keeps the can inside of the available div space */
+#can1 { 
+  width:100%;
+  
+  display: block;
+  transform: rotate(0);
+}
 
+#can1:hover { 
+  animation: shake 0.5s;
+  animation-iteration-count: infinite;
+}
+@keyframes shake{
+ 
+    0%{transform: translate(1px, 1px) rotate(8deg)}
+    10%{transform: translate(-1px, -2px) rotate(-7deg)}
+    20%{transform: translate(-3px, 3px) rotate(-5deg)}
+    30%{transform: translate(3px, 2px) rotate(4deg)}
+    40%{transform: translate(1px, -1px) rotate(1deg)}
+    50%{transform: translate(-1px, 2px) rotate(-4deg)}
+    60%{transform: translate(3px, 1px) rotate(0deg)}
+    70%{transform: translate(-1px, 1px) rotate(-3deg)}
+    80%{transform: translate(-3px, -1px) rotate(2deg)}
+    90%{transform: translate(-1px, 2px) rotate(1deg)}
+    100%{transform: translate(1px, 1px) rotate(6deg)} 
+}
 .container-2col {
   display: flex; 
   flex-direction: row;
@@ -79,6 +114,11 @@ body{
 }
 .columb-left {
   width: 50%;
+  background-color: #a43e6a;
+  mix-blend-mode:;
+  border-top-right-radius: 55%;
+  border-bottom-left-radius: 58%;
+ 
 }
 .columb-right {
 
@@ -90,31 +130,82 @@ body{
   border-radius:24%;
 }
 
+.columb2-left {
+  font-size: 2.5dvh;
+  width: 50%;
+  background-color: #a43e6a;
+  mix-blend-mode:;
+  border-top-right-radius: 55%;
+  border-bottom-left-radius: 58%;
+ 
+}
+/* container-2col {
+
+  padding: 8%;
+  margin: 3%;
+  width: 50%;
+  background-color: #36b968;
+  opacity:0.6;
+  border-radius:24%;
+  font-size: 2.5dvh;
+} */
+
 /* styling section2 */
 
 #section2{ 
-  
-  border: #230535;
   margin: 0%;
   padding: 0%;
   min-height: 10vh;
-  background-color: #230535
+  background-color: #331669;
 }
 
-#section2 p {
-  padding: 18%;
-  color: #a4c23c;
+/* styling the drop images */
+.drop-row {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
+/* making them animate on scroll */
+.drop-image {
+  display: block;
+  width: clamp(58px, 22vw, 260px);
+  height: auto;
+  opacity: 0;
+  transform: translateX(-2rem);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
 
-/* animating the shake animation class, initially used for the water can but can be applied to others later as its a class */
-.shake-image {
+.drop-image.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.drop-image:nth-child(2) {
+  transition-delay: 150ms;
+}
+
+.drop-image:nth-child(3) {
+  transition-delay: 300ms;
+}
+
+.drop-image:nth-child(4) {
+  transition-delay: 450ms;
+}
+
+/* SECTION 3 */
+/* animating the loop, initially used for the water can but can be applied to others later as its a class */
+/* .shake-image {
   width: 300px;
   height: auto;
   cursor: pointer;
-}
+} */
 
-@keyframes shake {
+/* @keyframes shake {
   0% { 
     transform: translateX(0);
   }
@@ -145,16 +236,34 @@ body{
 .animated-text {
   opacity: 0;
   transform: translateX(-100%);
-  transition: opacity 1s ease-in, transform 1s ease-in;
+  transition: opacity 2s ease-in, transform 1s ease-in;
 }
 .animated-text.show {
   opacity: 1;
   transform: translateX(0);
+} 
+
+.paper {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0%;
+  padding: 0%;
+ 
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateX(-2rem);
+  transition: opacity 700ms ease, transform 700ms ease;
 }
 
-/* ANIMATING SECTION 4 ascci gif */
+.paper.show {
+  opacity: 1;
+  transform: translateX(0);
+}
 
-.column-right4 {
+/* ANIMATING SECTION 4 ascci gif BROKEN */ 
+
+ .column-right4 {
   padding:0%;
   margin: 0%;
   border: 0%;
@@ -209,4 +318,4 @@ body{
   11.111%, 100% {
     opacity: 0;
   }
-}
+} 
