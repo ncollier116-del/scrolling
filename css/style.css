@@ -21,6 +21,7 @@ body{
   font-size: 4dvh;
   font-weight: bold;
   max-width: 10vh;
+  max-height: 10vh;
  
 }
 #titleline {
@@ -46,7 +47,8 @@ body{
 }
 
 #titleBackground {
-  height: 30vh;
+  height: 4vh;
+  
   
 
 }
@@ -58,18 +60,26 @@ body{
   font-family: titleFont, 'Courier New', Courier, monospace;
   font-size: 8.1VW; 
   white-space: nowrap;
-  color: #a4c23c;
+  color: #e2d3d8;
   text-align: center;
   transform: scale(var(--scroll-scale, 1));
+  mix-blend-mode:exclusion;
 
 
+}
+
+#hovernotice {
+  text-align: center;
+  font-size: 2dvh;
+  color: #0b1f1a;
+  padding-top: 5%;
 }
 
 
 
 /* section styling */
 #section1 {
-    height: 100px;
+    height:80px;
     background-image: url("../images/back.PNG"), linear-gradient(to bottom right, #FEFEDA 45%, #a1134f 67%, #341995 94%);
     background-blend-mode: multiply;
     background-color: #FEFEDA; /* For browsers that do not support gradients */
@@ -108,20 +118,25 @@ body{
     100%{transform: translate(1px, 1px) rotate(6deg)} 
 }
 .container-2col {
-  display: flex; 
-  flex-direction: row;
-  width: 100%;
+  display:grid; 
+  grid-template-columns: 1fr 1fr;
+  width: 90%;
 }
 .columb-left {
-  width: 50%;
-  background-color: #a43e6a;
-  mix-blend-mode:;
+  width: 60%;
+  max-height: 40vh;
+  padding: 8%;
+  margin: 13%;
+  background-color: #c024ce60;
+  mix-blend-mode:luminosity;
   border-top-right-radius: 55%;
   border-bottom-left-radius: 58%;
  
 }
 .columb-right {
 
+  display: block;
+  Font-size: 2.5dvh;
   padding: 8%;
   margin: 3%;
   width: 50%;
@@ -153,10 +168,14 @@ body{
 /* styling section2 */
 
 #section2{ 
-  margin: 0%;
-  padding: 0%;
-  min-height: 10vh;
-  background-color: #331669;
+  position:flex;
+  margin: 20%;
+  padding: 5%;
+  width: 20%;
+  border-radius: 100px 160px 20px 132px;
+  min-height: 30vh;
+  max-height: 60vh;
+  background-color: #188cc2;
 }
 
 /* styling the drop images */
@@ -199,38 +218,6 @@ body{
 
 /* SECTION 3 */
 /* animating the loop, initially used for the water can but can be applied to others later as its a class */
-/* .shake-image {
-  width: 300px;
-  height: auto;
-  cursor: pointer;
-} */
-
-/* @keyframes shake {
-  0% { 
-    transform: translateX(0);
-  }
-
-  25%{
-    transform: translateX(-10px);
-  }
-
-  50% {
-    transform: translateX(10px);
-  }
-
-  75% { 
-    transform: translateX(-10px);
-  }
-
-  100% {
-    transform: translatex(0) ;
-  }
-  
-}
-
-.shaking { 
-  animation: shake 0.4s ease;
-}
 /* animating the text IN INTRO SECTION*/
 
 .animated-text {
@@ -247,9 +234,9 @@ body{
   width: 100%;
   height: auto;
   object-fit: contain;
-  margin: 0%;
+  margin: 20%;
   padding: 0%;
- 
+ Font-size: 2.5dvh;
   box-sizing: border-box;
   opacity: 0;
   transform: translateX(-2rem);
@@ -259,14 +246,77 @@ body{
 .paper.show {
   opacity: 1;
   transform: translateX(0);
+   
+}
+
+#sectiondrop{ 
+  position:flex;
+  margin: 20%;
+  padding: 5%;
+  width: 20%;
+  border-radius: 100px 160px 20px 132px;
+  min-height: 30vh;
+  max-height: 60vh;
+  background-color: #292866;
+  mix-blend-mode:difference;
+}
+
+.columb-left3 {
+  display: grid;
+  text-align: right;
+  width: 30%;
+  max-height: 50vh;
+  padding: 8%;
+  margin: 13%;
+  background-color: #c024ce60;
+  mix-blend-mode:difference;
+  border-top-right-radius: 55%;
+  border-bottom-left-radius: 58%;
+ 
+  mix-blend-mode:multiply;
+   text-shadow: 2px 2px 4px rgba(126, 4, 207, 0.973);
+ 
+}
+
+#colourtxt-section3 {
+  
+  text-align:auto;
+  
+  font-size: 2.5dvh;
+ 
+  margin: 0vh;
+  padding-bottom: 10vh;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#section4 {
+  height:80px;
+  background-image: url("../images/back.PNG"), linear-gradient(to bottom right, #FEFEDA 45%, #a1134f 67%, #341995 94%);
+  background-blend-mode: multiply;
+  background-color: #FEFEDA; /* For browsers that do not support gradients */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* ANIMATING SECTION 4 ascci gif BROKEN */ 
 
+.section4 {
+  height: 30vh;
+  display:block;
+  justify-content: center;
+ 
+}
+
  .column-right4 {
-  padding:0%;
-  margin: 0%;
-  border: 0%;
+  
+  padding: 10vh;
+  margin: 10%;
+  border: 5%;
 
   position: relative;
   width: 70vh;
@@ -318,4 +368,28 @@ body{
   11.111%, 100% {
     opacity: 0;
   }
+
 } 
+
+
+
+.background5 {
+   
+    
+  
+    background-color: #b4b425; /* For browsers that do not support gradients */
+    background-position: top;
+    mix-blend-mode:luminosity;
+    border-radius: 100px 160px 20px 132px;
+    height: 40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.containersec5 {
+  display: grid;
+  width: 10%;
+
+  margin:0vh;
+ 
+}
